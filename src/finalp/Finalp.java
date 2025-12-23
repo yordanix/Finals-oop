@@ -1,5 +1,8 @@
 package finalp;
 import javax.swing.*;
+import javax.swing.border.Border;
+
+
 import java.awt.*;
 
 public class Finalp {
@@ -36,6 +39,32 @@ class Frame extends JFrame {
     }
 }
 
+        class RoundedBorder implements Border {
+
+        private int radius;
+
+
+        RoundedBorder(int radius) {
+        this.radius = radius;
+         }
+
+        public Insets getBorderInsets(Component c) {
+        return new Insets(radius,radius,radius, radius);
+        }
+
+        public boolean isBorderOpaque() {
+            return false;
+        }
+
+        public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
+            Graphics2D g2 = (Graphics2D) g;
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
+                            RenderingHints.VALUE_ANTIALIAS_ON);
+
+            g.drawRoundRect(x, y, width-1, height-1, radius * 2, radius * 2);
+        }
+        }
+
 class Sidebar extends JPanel {
     public Sidebar() {
         setLayout(null);
@@ -54,6 +83,10 @@ class Sidebar extends JPanel {
         createloan.setIcon(create);
         createloan.setHorizontalTextPosition(SwingConstants.RIGHT);
         createloan.setIconTextGap(5);
+        createloan.setBorder(new RoundedBorder(20)); 
+        createloan.setForeground(Color.BLUE);
+        createloan.setContentAreaFilled(false);
+        createloan.setOpaque(false);
         add(createloan);
 
         ImageIcon view = new ImageIcon(Finalp.class.getResource("view.png"));
@@ -62,6 +95,12 @@ class Sidebar extends JPanel {
         viewloans.setIcon(view);
         viewloans.setHorizontalTextPosition(SwingConstants.RIGHT);
         viewloans.setIconTextGap(5);
+        viewloans.setBorder(new RoundedBorder(20)); 
+        viewloans.setForeground(Color.BLUE);
+        viewloans.setContentAreaFilled(false);
+        viewloans.setOpaque(false);
+        
+
         add(viewloans);
 
 
@@ -76,6 +115,10 @@ class Sidebar extends JPanel {
         clientList.setIcon(list);
         clientList.setHorizontalTextPosition(SwingConstants.RIGHT);
         clientList.setIconTextGap(5);
+        clientList.setBorder(new RoundedBorder(20)); 
+        clientList.setForeground(Color.BLUE);
+        clientList.setContentAreaFilled(false);
+        clientList.setOpaque(false);
         add(clientList);
 
         ImageIcon his1 = new ImageIcon(Finalp.class.getResource("history1.png"));
@@ -84,6 +127,10 @@ class Sidebar extends JPanel {
         history1.setIcon(his1);
         history1.setHorizontalTextPosition(SwingConstants.RIGHT);
         history1.setIconTextGap(5);
+        history1.setBorder(new RoundedBorder(20)); 
+        history1.setForeground(Color.BLUE);
+        history1.setContentAreaFilled(false);
+        history1.setOpaque(false);
         add(history1);
 
         
@@ -98,6 +145,10 @@ class Sidebar extends JPanel {
         loanpay.setIcon(pay);
         loanpay.setHorizontalTextPosition(SwingConstants.RIGHT);
         loanpay.setIconTextGap(5);
+        loanpay.setBorder(new RoundedBorder(20)); 
+        loanpay.setForeground(Color.BLUE);
+        loanpay.setContentAreaFilled(false);
+        loanpay.setOpaque(false);
         add(loanpay);
 
         ImageIcon his2 = new ImageIcon(Finalp.class.getResource("history2.png"));
@@ -106,6 +157,10 @@ class Sidebar extends JPanel {
         payhistory.setIcon(his2);
         payhistory.setHorizontalTextPosition(SwingConstants.RIGHT);
         payhistory.setIconTextGap(5);
+        payhistory.setBorder(new RoundedBorder(20)); 
+        payhistory.setForeground(Color.BLUE);
+        payhistory.setContentAreaFilled(false);
+        payhistory.setOpaque(false);
         add(payhistory);
         
         
@@ -120,6 +175,10 @@ class Sidebar extends JPanel {
         home.setIcon(dash);
         home.setHorizontalTextPosition(SwingConstants.RIGHT);
         home.setIconTextGap(5);
+        home.setBorder(new RoundedBorder(20)); 
+        home.setForeground(Color.BLUE);
+        home.setContentAreaFilled(false);
+        home.setOpaque(false);
         add(home);
 
         ImageIcon rep = new ImageIcon(Finalp.class.getResource("reports.png"));
@@ -128,6 +187,10 @@ class Sidebar extends JPanel {
         report.setIcon(rep);
         report.setHorizontalTextPosition(SwingConstants.RIGHT);
         report.setIconTextGap(5);
+        report.setBorder(new RoundedBorder(20)); 
+        report.setForeground(Color.BLUE);
+        report.setContentAreaFilled(false);
+        report.setOpaque(false);
         add(report);
         
         
@@ -142,6 +205,10 @@ class Sidebar extends JPanel {
         logout.setIcon(out);
         logout.setHorizontalTextPosition(SwingConstants.RIGHT);
         logout.setIconTextGap(5);
+        logout.setBorder(new RoundedBorder(20)); 
+        logout.setForeground(Color.BLUE);
+        logout.setContentAreaFilled(false);
+        logout.setOpaque(false);
         add(logout);
 
         setVisible(true);
